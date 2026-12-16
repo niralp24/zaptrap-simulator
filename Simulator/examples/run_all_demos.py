@@ -245,7 +245,7 @@ def sim_geometry_2d(out: Path) -> list[Path]:
         secondary_x=gap_um_to_n_pairs,
         secondary_x_label=f"Derived digit pairs per cell (fixed {cell_w:.0f} mm cell, w = g; "
                           f"{n_cells} cells in parallel)",
-        secondary_x_ticks=[10, 15, 20, 30, 40, 60, 125],
+        secondary_x_ticks=[10, 25, 50, 100, 150, 200, 250, 300],
     )
     marker = dict(
         marker_xy=(gap_def * 1000.0, t_def),
@@ -262,7 +262,7 @@ def sim_geometry_2d(out: Path) -> list[Path]:
         sweep, output="delta_f_LC_Hz", z_scale=-1.0, **n_axis, **marker, **common,
         cbar_label="|Δf|, LC-tank oscillator (Hz), log scale", log_color=True,
         title="Design space: LC-oscillator |Δf| vs finger gap × electret thickness",
-        subtitle="Grows toward fine pitch because C₀ ∝ 1/pitch; the oscillator SNR (next figure) also divides by the drift noise, which is fractional too",
+        subtitle="The best gap widens with electret thickness, because wider gaps push the field farther above the fingers",
         save_path=p,
     )
     files.append(p)

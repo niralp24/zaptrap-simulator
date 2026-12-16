@@ -13,4 +13,4 @@ Conditional model predictions; material and noise assumptions need bench validat
 
 Baseline sensor C: **20.81365781 pF**. Plastic delta C at 0.1 mg: **0.09648028 pF**.
 
-Verification: **11 CSV provenance hashes** and **2470 independent frequency-shift calculations** passed, along with capacitance units, loaded-capacitance totals, noise totals, and blank-corrected SNR checks.
+Verification: **11 CSV provenance hashes** and **3670 independent frequency-shift calculations** passed, along with capacitance units, loaded-capacitance totals, noise totals, and blank-corrected SNR checks.

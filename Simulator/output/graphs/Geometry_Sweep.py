@@ -112,6 +112,8 @@ for ax, (key, ylabel, title) in zip(axes, metrics):
     top = ax.secondary_xaxis("top")
     top.set_xticks(range_variants)
     top.set_xticklabels([f"{v}" for v in range_variants], fontsize=9)
+    for label, side in zip(top.get_xticklabels(), ("right", "left")):
+        label.set_ha(side)  # keep the two close labels apart
     top.tick_params(colors=COLORS["text_muted"], width=1.0)
     top.set_xlabel(r"Variants in 30–40 $\mu$m Range ($\mu$m)", labelpad=8,
                    fontsize=9.5, color=COLORS["text_muted"], fontname="sans-serif")

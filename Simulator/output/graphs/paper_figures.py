@@ -14,6 +14,7 @@ import sys
 
 import matplotlib.colors as mcolors
 import matplotlib.patches as mpatches
+import matplotlib.patheffects as patheffects
 import numpy as np
 
 from _style import (CONFIG_DIR, OUTPUT_DIR, col, load_csv, plt, run_default,
@@ -211,9 +212,17 @@ def figure_5():
         return z
 
     shift, snr = to_grid("delta_f_LC_Hz"), to_grid("snr_f_LC")
+    row_50 = thicknesses.index(50)
+    best_gap_50 = gaps[int(np.argmax(snr[row_50]))]
+    assert best_gap_50 == gaps[int(np.argmax(shift[row_50]))]
     cmap = mcolors.LinearSegmentedColormap.from_list(
         "purple", ["#f6f1ff", "#cdb0ff", "#9a5cfb", "#5f1fc4", "#250552"])
     fig, axes = plt.subplots(1, 2, figsize=(6.5, 3.35), sharey=True)
+
+    def best_gaps(z):
+        """Gap with the largest value per thickness, where it lies inside the sweep."""
+        best = [(gaps[int(np.argmax(row))], t) for row, t in zip(z, thicknesses)]
+        return zip(*[(g, t) for g, t in best if g < gaps[-1]])
 
     def panel(ax, z, norm, extend, title, bar_label):
         image = ax.pcolormesh(gaps, thicknesses, z, cmap=cmap, norm=norm,
@@ -221,16 +230,18 @@ def figure_5():
         bar = fig.colorbar(image, ax=ax, pad=0.03, extend=extend)
         bar.outline.set_visible(False)
         bar.set_label(bar_label)
-        ax.axhline(52.5, color=INK, lw=0.9, ls="--")
-        ax.text(13, 56, "50 µm electret", fontsize=7, va="bottom")
+        ax.plot(*best_gaps(z), color=INK, lw=1.3, zorder=4,
+                label="Best gap at each thickness",
+                path_effects=[patheffects.withStroke(linewidth=3, foreground="white")])
         ax.set_title(title)
         ax.set_xlabel("Finger width = gap (µm)")
-        ax.set_xticks([10, 40, 80, 120, 150])
+        ax.set_xticks([10, 100, 200, 300])
         ax.tick_params(length=3)
-        for t, marker, size, name in ((5, "*", 8, "Highest SNR"),
-                                      (10, "o", 4.5, "Modeled chip")):
-            value = snr[thicknesses.index(t), gaps.index(40)]
-            ax.plot(40, t, marker, ms=size, mfc=GOLD, mec=INK, mew=0.6,
+        for g, t, marker, size, name in (
+                (40, 5, "*", 8, "Highest SNR"), (40, 10, "o", 4.5, "Modeled chip"),
+                (best_gap_50, 50, "D", 5, "Best for 50 µm electret")):
+            value = snr[thicknesses.index(t), gaps.index(g)]
+            ax.plot(g, t, marker, ms=size, mfc=GOLD, mec=INK, mew=0.6,
                     clip_on=False, zorder=5, label=f"{name}, {value:.0f}")
         return bar
 
