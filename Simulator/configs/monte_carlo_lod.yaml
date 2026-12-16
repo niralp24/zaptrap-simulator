@@ -1,0 +1,36 @@
+extends: default.yaml
+name: monte_carlo_lod
+description: |
+  Monte Carlo over random environmental and material variability at the
+  default operating point (inherited: DropSens 4XIDEAU40 chip with 4 x
+  40 um gold IDE cells, 10 um PTFE, 20 um PE at 0.1 mg, LC-tank primary
+  readout):
+  - Temperature +/-2 C
+  - Humidity +/-5 %RH
+  - PTFE electret porosity 0.40 +/- 0.05
+  - Particle mean diameter (lognormal spread 0.3 around 20 um)
+  Predicts the distribution of oscillator frequency shift and SNR.
+
+sweep:
+  mode: monte_carlo
+  monte_carlo:
+    enabled: true
+    n: 500
+    seed: 42
+    randomize:
+      - path: "environment.temperature_C"
+        dist: normal
+        mean: 22.0
+        std: 2.0
+      - path: "environment.relative_humidity_pct"
+        dist: normal
+        mean: 45.0
+        std: 5.0
+      - path: "electret.porosity"
+        dist: normal
+        mean: 0.40
+        std: 0.05
+      - path: "particles[0].size_distribution.mean_diameter_um"
+        dist: lognormal
+        mean: 20.0
+        std: 0.3

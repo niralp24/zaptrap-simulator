@@ -1,0 +1,22 @@
+extends: default.yaml
+name: wet_seawater
+description: |
+  Wet operation: residual seawater film after sample evaporation, at the
+  default operating point (inherited geometry, 10 um PTFE electret,
+  default particles). Tests the simulator's ability to model salt-conductance
+  interference and the water-film confounder. Worst-case environment.
+
+environment:
+  temperature_C: 22.0
+  relative_humidity_pct: 75.0
+  wet_mode: true
+  water_film_um: 2.0
+  water_saturation: 0.30   # 30% of electret pores are water-filled
+  residual_salt_mg_per_cm2: 0.0035   # ~ 0.05% seawater residue
+  salinity_mM: 600.0       # standard seawater
+  drying_time_s: 300.0     # 5 min of drying
+  drying_rate_const_per_s: 0.01
+  sample_matrix: seawater
+
+noise:
+  humidity_drift_ppm_per_pctRH: 500.0   # higher in wet conditions

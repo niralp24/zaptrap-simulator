@@ -1,0 +1,89 @@
+name: default
+description: |
+  Shared DropSens DRP-PW-4XIDEAU40-U50 geometry: four gold IDE cells,
+  40 um lines/gaps, on white plastic, with a 10 um porous PTFE electret.
+  Cell width and digit length (5 x 5 mm), substrate epsilon (2.5), porosity,
+  short-lead stray capacitances, charge decay and noise are assumptions.
+  Four cells are wired in parallel. Whole-cell deposit area is 1 cm^2.
+  Complete pairs per cell are floor(5 / (2 * 0.08)) = 31, not 31.25.
+  The configured 40 um hardware is not required to be the predicted optimum.
+  Substrate thickness 0.175 mm follows Metrohm's current product page;
+  a supplier brochure instead lists 0.2 mm (supplier discrepancy unresolved).
+  The IDE model includes finite strip edges and first-harmonic substrate boundaries.
+  Layer energy weighting uses the first harmonic, pitch/(2*pi).
+  The prototype PCB has a separate empirical baseline scale fitted to
+  108.85 pF; this does not validate particle sensitivity on either sensor.
+  LC and 555 are the primary readouts. FDC1004 remains a quantized reference;
+  its 0.5 fF nominal step alone does not establish real system suitability.
+  All LODs solve the blank-corrected forward model at three sigma. Wet-film
+  leakage can invalidate the ideal oscillator; invalid SNR/LOD are NaN.
+
+sensor:
+  finger_width_mm: 0.04       # line (digit) width, mm     (40 um, datasheet)
+  finger_gap_mm: 0.04         # gap between digits, mm     (40 um, datasheet)
+  finger_length_mm: 5.0       # active digit length per cell, mm (ESTIMATE)
+  cell_width_mm: 5.0          # width of one cell patterned with digits, mm (ESTIMATE)
+  n_cells: 4                  # IDE cells on the chip, wired in parallel (1 = single cell)
+  fixed_footprint: true       # true: N per cell = cell_width / (2*(w+g)) is DERIVED
+  n_pairs: 31                 # per cell; used only if fixed_footprint is false
+  substrate: White Plastic    # DropSens "PW" white plastic chip
+  substrate_thickness_mm: 0.175 # 0.0175 cm, current Metrohm product page
+  ground_plane: false         # bare chip, no backside metal
+  metal_thickness_um: 0.15    # thin-film gold (parallel-plate sanity model only)
+  edge_model: Igreja-Dias
+  geometry_scale: 1.0         # unmeasured chip; no empirical scale fit
+
+# Electret: 10 um PTFE everywhere (properties come from the ELECTRETS table)
+electret:
+  material: PTFE
+  thickness_um: 10.0
+  age_days: 7.0
+  air_gap_to_ide_um: 0.0
+
+particles:
+  - polymer: PE
+    shape: fragment
+    size_distribution:
+      type: lognormal
+      mean_diameter_um: 20.0
+      sigma_g: 1.3
+      min_um: 5.0
+      max_um: 100.0
+    loading:
+      mode: mass
+      value_mg: 0.1
+    fraction_of_total: 1.0
+    packing_fraction: 0.55
+
+environment:
+  temperature_C: 22.0
+  relative_humidity_pct: 45.0
+  pressure_kPa: 101.3
+  wet_mode: false
+
+# Readout: both oscillators are always computed; `mode` picks which one drives snr/noise_sigma_fF.
+readout:
+  mode: lc_tank               # primary: lc_tank | timer_555 ; fdc1004 = reference
+  averaging_samples: 64
+  replicates: 5
+  lc_tank:
+    L_uH: 100.0               # ideal tank; inductor self-resonance must exceed operating frequency
+    Q: 80.0
+    stray_pF: 3.0             # assumed short lead, not measured
+  timer_555:
+    R1_ohm: 100000.0
+    R2_ohm: 100000.0
+    Vcc: 5.0
+    stray_pF: 5.0
+  fdc1004:                    # reference readout only (not plotted); CAPDAC centred on the chip's ~21 pF
+    capdac_offset_pF: 21.875
+
+noise:
+  temperature_drift_ppm_per_C: 50.0
+  humidity_drift_ppm_per_pctRH: 200.0
+  vibration_sigma_fF: 0.5
+  timer_555_jitter_frac: 0.001
+  lc_jitter_frac: 1.0e-5
+
+sweep:
+  mode: none

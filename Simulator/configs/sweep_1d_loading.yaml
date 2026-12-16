@@ -1,0 +1,38 @@
+extends: default.yaml
+name: sweep_1d_loading
+description: |
+  1D sweep over particle mass loading from 0 to 0.5 mg at the default
+  operating point (inherited from default.yaml: DropSens 4XIDEAU40 chip,
+  4 x 40 um gold IDE cells, 10 um PTFE electret, 20 um PE fragments). Generates the project's primary
+  calibration curves: LC-tank and 555 frequency shift vs mass, with the
+  frequency-domain noise floor and 3-sigma LOD band. The underlying dC is
+  reported alongside.
+
+particles:
+  - polymer: PE
+    shape: fragment
+    size_distribution:
+      type: lognormal
+      mean_diameter_um: 20.0
+      sigma_g: 1.3
+      min_um: 5.0
+      max_um: 100.0
+    loading:
+      mode: mass
+      value_mg: 0.0      # overridden by sweep
+    packing_fraction: 0.55
+
+sweep:
+  mode: "1d"
+  variable: "particles[0].loading.value_mg"
+  range:
+    start: 0.0
+    stop: 0.5
+    steps: 21
+    log: false
+  outputs:
+    - delta_f_LC_Hz
+    - delta_f_555_Hz
+    - delta_C_pF
+    - snr_f_LC
+    - snr_f_555

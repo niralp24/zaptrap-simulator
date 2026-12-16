@@ -1,0 +1,57 @@
+extends: default.yaml
+name: mediterranean_mix
+description: |
+  Realistic Mediterranean microplastic mixture: 54.5% PE + 16.5% PP + 9.7% PS
+  (typical surface-water sample, from Suaria et al. 2016). The remaining fraction
+  is PET. Larger particle sizes (60-120 um) typical for surface microplastic.
+  Sensor geometry (DropSens 4XIDEAU40 chip) and the 10 um PTFE electret are
+  inherited from default.yaml; the 0.05 mg total suits its 1 cm^2 active area.
+
+particles:
+  - polymer: PE
+    shape: fragment
+    size_distribution:
+      type: lognormal
+      mean_diameter_um: 120.0
+      sigma_g: 1.4
+    loading:
+      mode: mass
+      value_mg: 0.02725     # 54.5% of 0.05 mg total
+    fraction_of_total: 0.545
+    packing_fraction: 0.55
+
+  - polymer: PP
+    shape: fragment
+    size_distribution:
+      type: lognormal
+      mean_diameter_um: 100.0
+      sigma_g: 1.4
+    loading:
+      mode: mass
+      value_mg: 0.00825     # 16.5% of 0.05 mg
+    fraction_of_total: 0.165
+    packing_fraction: 0.55
+
+  - polymer: PS
+    shape: fragment
+    size_distribution:
+      type: lognormal
+      mean_diameter_um: 80.0
+      sigma_g: 1.5
+    loading:
+      mode: mass
+      value_mg: 0.00485     # 9.7% of 0.05 mg
+    fraction_of_total: 0.097
+    packing_fraction: 0.55
+
+  - polymer: PET
+    shape: fragment
+    size_distribution:
+      type: lognormal
+      mean_diameter_um: 60.0
+      sigma_g: 1.4
+    loading:
+      mode: mass
+      value_mg: 0.00965     # ~19.3% of 0.05 mg (remainder)
+    fraction_of_total: 0.193
+    packing_fraction: 0.55

@@ -1,0 +1,14 @@
+source,sigma_Hz_LC,sigma_Hz_555,sigma_fF
+humidity,142.528,14.9931,2.08137
+lc_phase_noise,4.07678,0,0.0595341
+temperature,14.2528,1.49931,0.208137
+timer_jitter,0,23.2435,0
+vibration,4.27987,0.450217,0.0625
+total,143.361,27.7039,2.09353
+sigma_f_LC_drift_Hz,143.303,,
+sigma_f_LC_jitter_Hz,4.07678,,
+sigma_f_555_drift_Hz,,15.0746,
+sigma_f_555_jitter_Hz,,23.2435,
+lod_3sigma_mg_LC,0.00666701,,
+lod_3sigma_mg_555,,0.0122332,
+lod_3sigma_mg_C,,,0.00666569

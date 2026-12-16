@@ -1,0 +1,57 @@
+extends: default.yaml
+name: sweep_2d_geometry
+description: |
+  2D sweep over the two COUPLED design parameters: IDE line/gap and electret
+  thickness, on the FIXED DropSens cell footprint (4 cells of 5.0 x 5.0 mm on
+  the 16 x 16 mm chip, inherited from default.yaml). THIS SWEEP TELLS YOU
+  WHICH 4XIDEAU VARIANT (20/30/40/50/60/70 um line/gap) AND WHICH ELECTRET
+  THICKNESS MAXIMISE THE OSCILLATOR SNR; default.yaml is set to the 40 um
+  part with the 10 um PTFE electret -- the catalogue variant that IS the
+  sweep's optimum -- and run_all_demos reports how far that is from the
+  optimum (should be zero).
+
+  Why not gap x n_pairs? On a fixed cell those are not independent: the number
+  of digit pairs is determined by the pitch, N = cell_width / (2 * (w + g)).
+  With fixed_footprint: true (inherited) the simulator derives N from the gap,
+  and link_width_to_gap keeps w = g (every DropSens variant has line = gap) so
+  the metallization ratio stays 0.5.
+
+  The physics this sweep exposes: field penetration depth h_pen = (w + g) / pi
+  must reach THROUGH the electret AND the particle layer, but no farther
+  (excess depth dilutes the particles' share of the field).
+
+  Which optimum? Two are reported for every electret thickness:
+    - the raw-dC optimum (largest absolute capacitance change), which is
+      pushed toward very fine pitches because C0 ~ 1/pitch; and
+    - the OSCILLATOR-SNR optimum. For the LC and 555 readouts both the
+      signal (df/f = -k dC/C0) and the drift noise are FRACTIONAL, so the
+      SNR depends on dC/C0 and the peak sits where the field reaches just
+      through electret + particles. This is the optimum the project uses.
+
+  Figure 08 shows the baseline LC-tank frequency f0 across the grid; the
+  FDC1004 reference readout is not drawn (it is not used in any plot).
+  Note the LC-SNR ridge is broad: at 10 um PTFE the nearby catalogue parts
+  are within 4% of each other, which is below the model's own uncertainty
+  (cell size and substrate eps are estimates), so treat them as equivalent
+  and 40 um as the centre of the band.
+
+sensor:
+  link_width_to_gap: true
+
+sweep:
+  mode: "2d"
+  variable: "sensor.finger_gap_mm"
+  variable2: "electret.thickness_um"
+  range:              # line/gap 10 .. 150 um in 10 um steps (products: 20-70, 100)
+    start: 0.010
+    stop: 0.150
+    steps: 15
+  range2:             # electret thickness 5 .. 200 um in 5 um steps
+    start: 5.0
+    stop: 200.0
+    steps: 40
+  outputs:
+    - snr_f_LC
+    - snr_f_555
+    - delta_C_pF
+    - C0_pF

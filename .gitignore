@@ -1,0 +1,15 @@
+# Python bytecode / build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Test / tooling caches
+.pytest_cache/
+.zaptrap-host-installed
+out/
+
+# macOS / editor cruft
+.DS_Store
